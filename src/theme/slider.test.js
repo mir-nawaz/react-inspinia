@@ -34,11 +34,11 @@ describe('Slider', () => {
     container.remove();
   });
 
-  it('renders inside a full width column with the 57px top padding', () => {
+  it('renders inside a full width column without the extra top padding', () => {
     renderSlider();
     const column = container.querySelector('.col-12');
     expect(column).not.toBeNull();
-    expect(column.style.paddingTop).toBe('57px');
+    expect(column.style.paddingTop).toBe('');
   });
 
   it('renders three slides', () => {
@@ -59,9 +59,9 @@ describe('Slider', () => {
     expect(carousel.getAttribute('data-interval')).toBe('3000');
   });
 
-  it('does not hide the status on master', () => {
+  it('hides the carousel status indicator', () => {
     renderSlider();
     const carousel = container.querySelector('[data-testid="carousel"]');
-    expect(carousel.getAttribute('data-showstatus')).toBe('undefined');
+    expect(carousel.getAttribute('data-showstatus')).toBe('false');
   });
 });
