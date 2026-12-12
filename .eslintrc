@@ -24,7 +24,13 @@
     "window": true,
     "$": true,
     "browser": true,
-    "describe": true
+    "describe": true,
+    "expect": true,
+    "jest": true,
+    "beforeEach": true,
+    "afterEach": true,
+    "beforeAll": true,
+    "afterAll": true
   },
   "parserOptions": {
     "ecmaVersion": 6
