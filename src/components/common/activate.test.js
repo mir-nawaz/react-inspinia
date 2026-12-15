@@ -71,7 +71,7 @@ describe('Activate page', () => {
     expect(container.textContent).toContain('Get Hired!');
     expect(container.textContent).toContain('Activate account to see it in action.');
     expect(container.querySelector('input[name="email"]').placeholder).toBe('Email');
-    expect(container.querySelector('#btnLogin').textContent).toBe('Activate');
+    expect(container.querySelector('#btnActivate').textContent.trim()).toBe('Activate');
   });
 
   it('renders the register and login links', () => {
