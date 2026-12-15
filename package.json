@@ -22,7 +22,6 @@
     "qs": "^6.9.1",
     "rc-tree": "^1.15.3",
     "react": "^16.12.0",
-    "react-addons-css-transition-group": "^15.6.2",
     "react-chartjs-2": "^2.9.0",
     "react-datepicker": "^2.13.0",
     "react-dom": "^16.12.0",
@@ -42,7 +41,7 @@
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
     "dev": "react-scripts start",
-    "start": "REACT_APP_STAGE=dev react-scripts start",
+    "start": "NODE_OPTIONS=--openssl-legacy-provider REACT_APP_STAGE=dev react-scripts start",
     "build": "REACT_APP_STAGE=production react-scripts build",
     "test": "REACT_APP_STAGE=dev react-scripts test",
     "eject": "react-scripts eject",
@@ -77,5 +76,6 @@
     "eslint": "^6.8.0",
     "react-scripts": "^3.4.0",
     "serve": "^11.3.0"
-  }
+  },
+  "license": "MIT"
 }
