@@ -1,0 +1,9 @@
+{
+  "title": "[P3] Dead code ships weight: orphaned theme files, unused antd (LESS + pt_BR locale), duplicate Bootstrap import; duplicate menu id; sidebar Logout doesn't clear auth",
+  "body": "- Unreferenced: `src/theme/header.js`, `theme/main.js` (orphaned alternate shell, duplicate `id=\"btnLogin\"`), `theme/button.js`, `theme/formControls.js` (imports all of `antd/dist/antd.less`).\n- `src/index.js` wraps app in antd `ConfigProvider locale={ptBR}` but no antd components are rendered \u2014 whole antd LESS/locale ships for nothing and forces Portuguese locale in an English UI.\n- `src/assets/dependencies.jsx` imports Bootstrap CSS twice (lines 3 & 5).\n- `src/constants/list.js` reuses `id:'7'` for Compose and Profile (breaks permission-tree keys in Permissions page).\n- Sidebar \u201cLogout\u201d (`list.js` navMenu \u2192 `/login`) doesn't call `auth.logout()` (unlike `topHeader.logout()`), so PublicRoute immediately redirects back to `/app/home`.\n\n**Fix:** delete/tree-shake dead files, drop antd or use en_US + real components, dedupe Bootstrap import, fix duplicate id `7\u21928`, make both logout paths call `auth.logout()`.",
+  "labels": [
+    "enhancement",
+    "cleanup",
+    "accessibility"
+  ]
+}

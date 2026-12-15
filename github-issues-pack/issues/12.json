@@ -1,0 +1,10 @@
+{
+  "title": "[P2] Landing nav: duplicate hamburger buttons, broken hover/active-tab logic, dead logo links",
+  "body": "- `src/components/common/landing.js:46-50` and `:54-58` render **two identical `navbar-toggler` buttons** \u2014 mobile shows two hamburger icons, both targeting `#navbarText`.\n- `toggleHover` (line 307-310) inverts logic (`const active = !!className ? '' : 'active'`) so hovering Register/Login clears Home's active state permanently; relies on `event.target.name`.\n- Logo `<Link to=\"\">` in `landing.js:51`, `login.js`, `register.js`, `activate.js` navigates nowhere.\n\n**Fix:** delete one toggler; derive active tab from current route (`NavLink` `activeClassName`); point logo links at `/`.",
+  "labels": [
+    "bug",
+    "visual",
+    "landing",
+    "responsive"
+  ]
+}

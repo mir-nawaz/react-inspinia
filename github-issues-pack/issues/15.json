@@ -1,0 +1,10 @@
+{
+  "title": "[P3] 404 page has no way back + favicon 404 / manifest name typo \"Git Hired\"",
+  "body": "- `src/components/common/notFound.js` shows \u201cM+ / Route Not Found\u201d with no link/button to Home or Login (static original has one), inside `#wrapper` whose dark `#2f4050` background (`custom.css`) shows behind the gray box.\n- `public/manifest.json` references `favicon.ico`, but the file on disk is `favico.ico` (missing \u201cn\u201d) \u2192 manifest icon 404s. Manifest `name` is \u201cGit Hired\u201d vs `short_name`/`<title>` \u201cGet Hired\u201d.\n\n**Fix:** add a Home/Login link on 404; rename favicon (or fix manifest src); fix manifest name to \u201cGet Hired\u201d.",
+  "labels": [
+    "bug",
+    "visual",
+    "404",
+    "pwa"
+  ]
+}

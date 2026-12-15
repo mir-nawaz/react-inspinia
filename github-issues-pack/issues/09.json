@@ -1,0 +1,10 @@
+{
+  "title": "[P2] Empty sparkline placeholders on Home/Profile (sparkline JS never ported)",
+  "body": "`src/components/pages/home.js:155 <span id=\"sparkline8\"/>` and `profile.js <div id=\"sparkline1\"/>` (under \u201cSales in last 24h / 206 480\u201d) are never filled \u2014 no sparkline code exists in the React port \u2014 leaving blank gaps in the layout.\n\n**Fix:** render real sparklines (e.g. tiny Chart.js) or delete the placeholders and reclaim the space.",
+  "labels": [
+    "bug",
+    "visual",
+    "home",
+    "profile"
+  ]
+}

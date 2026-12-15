@@ -1,0 +1,9 @@
+{
+  "title": "[P2] Lock screen: dead hotlinked avatar + loading state renders entire Login page; Unlock is a no-op",
+  "body": "- `src/components/common/lock.js:54-55` hotlinks `https://s3.amazonaws.com/uifaces/faces/twitter/ok/128.jpg` \u2014 uifaces is long dead, so the lock screen shows a broken-image icon.\n- `lock.js:16` `import Loading from './login'` and renders `<Loading/>` when loading (line 43) \u2014 the whole Login screen flashes as a \u201cspinner\u201d (compare `login.js` using `theme/loading`).\n- `submitForm` (line 72) is empty, so Unlock does nothing (`this.login` exists but is never called with values).\n\n**Fix:** use a local avatar (`src/assets/img/a*.jpg`), import real `theme/loading`, wire `submitForm(values) \u2192 this.login(...)`.",
+  "labels": [
+    "bug",
+    "visual",
+    "lockscreen"
+  ]
+}

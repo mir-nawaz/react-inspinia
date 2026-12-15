@@ -1,0 +1,9 @@
+{
+  "title": "[P2] Leaked jQuery resize handlers (8 files) + toastr.error fired during render",
+  "body": "8 files `$(window).bind('load resize', \u2026)` in `componentDidMount` with no unbind/`componentWillUnmount`: `src/appRoutes.js`, `src/components/common/landing.js`, `login.js`, `register.js`, `activate.js`, `lock.js`, `notFound.js`, `src/theme/main.js`. Each navigation stacks another permanent handler, so `correctHeight()/detectBody()` run N times per resize.\n\nSeparately, `login.js:50` and `lock.js:44` call `toastr.error(...)` inside `render()` \u2014 a side-effect on every render (duplicate toasts on re-render).\n\n**Fix:** one central resize listener in AppRoutes with cleanup; move error toast to `componentDidUpdate` comparing prev/current error.",
+  "labels": [
+    "bug",
+    "visual",
+    "jquery"
+  ]
+}

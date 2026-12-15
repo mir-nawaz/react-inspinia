@@ -1,0 +1,10 @@
+{
+  "title": "[P1] Mobile shell collapses incorrectly: sidebar toggles on every re-render; top-bar dropdowns hidden below 350px",
+  "body": "- `src/theme/navigation.js:34-37` `componentWillUpdate() { $('body').toggleClass('mini-navbar'); }` flips sidebar state on *every* update (route changes, redux) instead of only on hamburger click (`topHeader.toggleNavigation`).\n- `style.css` `@media(max-width:350px)` hides all `.nav.navbar-top-links li.dropdown` (messages + notifications) with no alternative affordance.\n\n**Visible effect:** on phones the sidebar appears/vanishes unpredictably on navigation; below 350px the envelope/bell icons disappear entirely.\n\n**Fix:** remove the `componentWillUpdate` toggle; drive mobile sidebar from one explicit open/closed state; shrink/wrap top-bar controls instead of hiding them.",
+  "labels": [
+    "bug",
+    "visual",
+    "responsive",
+    "mobile"
+  ]
+}

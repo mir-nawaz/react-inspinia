@@ -1,0 +1,10 @@
+{
+  "title": "[P1] Form icon add-ons broken under Bootstrap 4 + checkbox label passed as HTML string",
+  "body": "`src/components/forms/renderField.js:9` uses BS3 `<span className=\"input-group-addon\">`, which BS4 removed (needs `.input-group-prepend > .input-group-text`). Every login/register/activate/lock field icon (@, key, user, phone) loses its attached/bordered look.\n\nAlso `label=\"<span className='checkbox-label'> Remember Me </span>\"` in `src/components/forms/login.js` (and `register.js` \u201cAgree Policy\u201d) passes raw markup as a string to react-icheck, so it renders as literal text instead of the styled span (`.checkbox-label` in `custom.css` never applies).\n\n**Fix:** use `input-group-prepend/input-group-text` in renderField; pass JSX (`label={<span className=\"checkbox-label\">\u2026</span>}`) or a sibling label for checkboxes.",
+  "labels": [
+    "bug",
+    "visual",
+    "bootstrap4",
+    "forms"
+  ]
+}

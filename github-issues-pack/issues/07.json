@@ -1,0 +1,9 @@
+{
+  "title": "[P2] 147 dead/placeholder links: href=\"#\" / href=\"\" / *.html (96 a11y build warnings)",
+  "body": "Verified counts in `src/**` (excl. tests): `href=\"#\"` \u00d748, `href=\"\"` \u00d741, `href=\"*.html\"` \u00d758. Examples: all inbox rows \u2192 `mail_detail.html` (404s under HashRouter), feed avatars \u2192 `profile.html`, top-header items \u2192 `mailbox.html`/`grid_options.html`/`notifications.html`, profile friend avatars `href=\"\"` reloads the route, `href=\"#\"` jumps to top. Build emits 96 `jsx-a11y/anchor-is-valid` warnings for these. Ibox `collapse-link`/`close-link` tools in `home.js` are inert (Inspinia ibox JS never ported).\n\n**Fix:** point links at real routes (`/app/profile`, `/app/inbox`) or use `<button>` for non-navigating actions; wire or remove ibox tools.",
+  "labels": [
+    "bug",
+    "visual",
+    "accessibility"
+  ]
+}

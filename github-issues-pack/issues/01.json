@@ -1,0 +1,9 @@
+{
+  "title": "[P1] Bootstrap 4 removed pull-right/pull-left/img-responsive utilities still used throughout the JSX",
+  "body": "`pull-right` (\u00d735), `pull-left` (\u00d719), `img-responsive` (\u00d714) and `<li class=\"divider\">` (\u00d76) are Bootstrap 3 classes removed in Bootstrap 4.6.2 (verified: 0 matches in bundled `bootstrap.min.css`; BS4 equivalents are `float-right`/`float-left`/`img-fluid`/`dropdown-divider`). `src/assets/css/style.css` only redefines `.pull-*` under `body.rtls`, so in the normal layout these classes silently do nothing.\n\n**Visible effect:** timestamps/badges/actions meant to float right (inbox labels, home feed, top-header dropdowns, profile) sit inline on the left; gallery images don't shrink on narrow screens; top-header dropdown separators render with no line.\n\n**Files:** `src/components/pages/home.js`, `inbox.js`, `profile.js`, `contacts.js`, `src/theme/topHeader.js`, `src/components/common/landing.js`\n\n**Fix:** BS4 rename sweep \u2014 `pull-right\u2192float-right`, `pull-left\u2192float-left`, `img-responsive\u2192img-fluid`, `divider\u2192dropdown-divider`.",
+  "labels": [
+    "bug",
+    "visual",
+    "bootstrap4"
+  ]
+}

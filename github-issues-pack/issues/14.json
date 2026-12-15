@@ -1,0 +1,9 @@
+{
+  "title": "[P3] Alt text is junk/missing (\"show test\" \u00d729) + a4/a5 photos swapped on Profile",
+  "body": "`alt=\"show test\"` \u00d729, `alt=\"show/show 1\u202611\"` \u00d712, `alt=\"\"` on meaningful images (sidebar logo, top-header avatars) \u00d78, `alt=\"image\"` (lock.js), `alt=\"responsive show\"`. Also `src/components/pages/profile.js` swaps imports: `a4` \u2190 `a5.jpg`, `a5` \u2190 `a4.jpg`, so two people consistently show each other's photos.\n\n**Fix:** real alt text (person names), un-swap a4/a5 imports, `alt=\"\"` only for purely decorative images.",
+  "labels": [
+    "enhancement",
+    "visual",
+    "accessibility"
+  ]
+}

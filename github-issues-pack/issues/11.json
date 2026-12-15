@@ -1,0 +1,10 @@
+{
+  "title": "[P2] Placeholder/junk content shipped as UI (Dashboard gibberish, Compose typos + read-only fields, Home typos)",
+  "body": "- `src/components/pages/dashboard.js`: \u201cP\u00e1gina dashboard / asadasd asaa\u201d placeholder text, no Header/Content wrapper.\n- `compose.js`: heading \u201cCompse mail\u201d (typo); `value=\"alex.smith@corporat.com\"` (misspelled) and `value=\"\"` inputs with no `onChange` \u2192 React warning + fields effectively read-only; `.summernote` body is static lorem ipsum, not an editor.\n- `home.js:85` typo class `grag-bg` (should be `gray-bg`); impossible time \u201c5:60 pm\u201d (line 203); \u201c1 minuts ago\u201d.\n- `landing.js` social icons link to `/app/home` (logged-out users bounce to Login).\n\n**Fix:** replace dummy copy, fix typos, make compose fields uncontrolled or stateful, remove misspelled prefill, link social icons to real profiles.",
+  "labels": [
+    "bug",
+    "visual",
+    "content",
+    "copy"
+  ]
+}

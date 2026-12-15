@@ -1,0 +1,10 @@
+{
+  "title": "[P2] Contacts page: 7 cards (ragged orphan row) and no tablet/phone breakpoints",
+  "body": "`src/components/pages/contacts.js` renders 7 \u00d7 `col-lg-4` cards \u2192 desktop rows 3+3+1 with a single orphan card; below `lg` every card is full-width (no `col-md-6`/`col-sm-6`) making an endless single column on tablets/phones. All cards also share the identical fake \u201cTwitter, Inc. / 795 Folsom Ave\u2026\u201d address.\n\n**Fix:** add an 8th/9th card or use `col-md-6`; use responsive classes (`col-sm-6 col-lg-4`); vary real contact data.",
+  "labels": [
+    "bug",
+    "visual",
+    "responsive",
+    "contacts"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "[P1] `#page-wrapper` hardcoded min-height 2002px + absolutely-positioned footer leaves huge empty gray area",
+  "body": "`style.css` `@media (min-width:768px) #page-wrapper { margin-left:240px; min-height:2002px }` while `.footer` is `position:absolute; bottom:0` inside it. `helpers.js:correctHeight()` overwrites min-height on load/resize, but inconsistently (see leaked resize handlers issue).\n\n**Visible effect:** on short pages (Dashboard, Permissions) the gray background extends ~2002px and the footer floats mid-screen instead of sitting at the page bottom.\n\n**Fix:** remove the magic 2002px (use `calc(100vh - \u2026)` or flex-column layout), make `.footer` in-flow/sticky, replace the jQuery height hack with CSS.",
+  "labels": [
+    "bug",
+    "visual",
+    "layout"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "[P1] Global `.active` CSS override paints a green top border on any active element",
+  "body": "Tail of `src/assets/css/style.css` (~line 9585):\n\n```css\n.active{ border-top: 6px solid #1ab394 !important; }\n```\n\nThis was a landing-nav patch but is unscoped and `!important`, so anything with the common `active` class outside the landing menu \u2014 e.g. the sidebar `li.active` set by metismenu \u2014 gets a stray 6px green top bar that fights the intended left-border accent (`.nav > li.active { border-left: 4px solid #19aa8d }`).\n\n**Fix:** scope to `.landing-page .menu-tabs.active` and drop `!important` if specificity allows.",
+  "labels": [
+    "bug",
+    "visual",
+    "css"
+  ]
+}
