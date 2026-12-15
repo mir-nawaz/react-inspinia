@@ -65,6 +65,23 @@ describe('Activate page', () => {
     expect(container.querySelector('#email')).not.toBeNull();
   });
 
+  it('renders the activation copy and form controls', () => {
+    renderActivate();
+
+    expect(container.textContent).toContain('Get Hired!');
+    expect(container.textContent).toContain('Activate account to see it in action.');
+    expect(container.querySelector('input[name="email"]').placeholder).toBe('Email');
+    expect(container.querySelector('#btnLogin').textContent).toBe('Activate');
+  });
+
+  it('renders the register and login links', () => {
+    renderActivate();
+
+    expect(container.textContent).toContain("Don't have an account?");
+    expect(container.textContent).toContain('Already have an active account?');
+    expect(container.textContent).toContain('Copyright');
+  });
+
   it('keeps Activate disabled until a valid email is entered', () => {
     renderActivate();
 

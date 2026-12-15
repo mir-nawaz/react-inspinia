@@ -1,0 +1,35 @@
+Third-party components notice
+=============================
+
+This project includes third-party components, attributed below. Component
+names are listed for attribution transparency only.
+
+1. INSPINIA Responsive Admin Theme
+   - Vendor: WRAPBOOTSTRAP
+   - Product page: https://wrapbootstrap.com/theme/inspinia-responsive-admin-theme-WB0R5L90S
+   - Included areas: theme stylesheets, images, fonts, page markup, and the
+     static reference implementation under Static_Full_Version/.
+
+2. diff_match_patch (bundled plugin)
+   - Location: Static_Full_Version/js/plugins/diff_match_patch/
+   - Full text: Static_Full_Version/js/plugins/diff_match_patch/COPYING
+
+3. npm dependencies (declared in package.json)
+   - react, react-dom, react-router-dom, redux, react-redux, redux-form,
+     redux-multi, jquery, bootstrap, chart.js, antd, axios, animate.css,
+     icheck, react-icheck, metismenu, pace, popper.js, prop-types, rc-tree,
+     react-chartjs-2, react-datepicker, react-responsive-carousel,
+     react-redux-toastr.
+   - Dev tooling: react-scripts, eslint, @wdio/*, serve, gh-pages, @babel/*.
+
+4. Static_Full_Version/ bundled jQuery plugins
+   - blueimp, bootstrap-markdown, bootstrapTour, c3, chartJs, chartist,
+     chosen, clipboard, clockpicker, codemirror, colorpicker, cropper,
+     d3, dataTables, datapicker, daterangepicker, dotdotdot, dropzone,
+     easypiechart, flot, footable, fullcalendar, gritter, i18next, iCheck,
+     idle-timer, ionRangeSlider, jasny, jeditable, jqGrid, jquery-ui,
+     jsKnob, jsTree, justified-gallery, jvectormap, ladda, masonary,
+     metisMenu, morris, nestable, nouslider, pace, peity, preetyTextDiff,
+     rickshaw, select2, slick, slimscroll, sparkline, staps, summernote,
+     sweetalert, switchery, tinycon, toastr, touchspin, validate, video,
+     wow.
