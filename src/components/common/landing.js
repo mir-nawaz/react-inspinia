@@ -43,12 +43,7 @@ export default class Landing extends Component {
       <div className="landing-page gray-bg">
         <div id="wrapper" className="animate">
           <nav className={`navbar header-top fixed-top navbar-expand-lg navbar-light navbar-scroll ${this.state.headerClass}`}>
-            <button className="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText"
-              aria-controls="navbarText"
-              aria-expanded="false" aria-label="Toggle navigation">
-              <span className="navbar-toggler-icon" />
-            </button>
-            <Link className="nav-link" to="">
+            <Link className="navbar-brand nav-link" to="" style={{ padding: 0 }}>
               <img alt="show" className="img-circle logo" src={logo}/>
             </Link>
             <button className="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText"
